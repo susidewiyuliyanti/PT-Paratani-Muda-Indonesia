@@ -1,0 +1,6 @@
+{
+  "name": "PT Paratani Muda Indonesia",
+  "description": "Official corporate profile and export product catalog for PT Paratani Muda Indonesia — premium Indonesian spices, coffee beans, frozen agro commodities, and refined cooking oil.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
