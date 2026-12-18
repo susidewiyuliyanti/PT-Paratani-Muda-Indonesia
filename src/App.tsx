@@ -1,11 +1,16 @@
-import {ArrowRight, Download} from 'lucide-react';
+import {ArrowRight, Download, MessageCircle} from 'lucide-react';
 import {useState} from 'react';
 import {BrandMark} from './components/BrandMark';
 import {ContactRfqSection} from './components/ContactRfqSection';
 import {Header} from './components/Header';
 import {PriceListSection} from './components/PriceListSection';
 import {ProductCatalogSection} from './components/ProductCatalogSection';
-import {COMPANY_INFO, Language, UI_COPY} from './data/parataniData';
+import {
+  buildWhatsAppSyncUrl,
+  COMPANY_INFO,
+  Language,
+  UI_COPY,
+} from './data/parataniData';
 
 export default function App() {
   const [lang, setLang] = useState<Language>('en');
@@ -15,6 +20,7 @@ export default function App() {
   const [lobbyFailed, setLobbyFailed] = useState(false);
 
   const copy = UI_COPY[lang];
+  const whatsappSyncUrl = buildWhatsAppSyncUrl(lang, selectedProducts);
 
   const handleToggleProduct = (productName: string) => {
     setSelectedProducts((prev) =>
@@ -96,7 +102,7 @@ export default function App() {
                   {copy.hero.subtitle}
                 </p>
 
-                <div className="mt-8 flex flex-wrap items-center gap-4">
+                <div className="mt-8 flex flex-wrap items-center gap-3.5">
                   <button
                     type="button"
                     onClick={scrollToContact}
@@ -105,6 +111,18 @@ export default function App() {
                     <span>{copy.hero.primaryCta}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
+
+                  <a
+                    href={whatsappSyncUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#144535] hover:bg-[#0F3528] rounded-lg transition-colors duration-150 whitespace-nowrap"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <span>
+                      {lang === 'en' ? 'Sync to WhatsApp' : 'Sinkron ke WhatsApp'}
+                    </span>
+                  </a>
 
                   <a
                     href={COMPANY_INFO.documents.pricelistPdf}
@@ -316,6 +334,30 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* Persistent Direct WhatsApp Sync Action */}
+      <a
+        href={whatsappSyncUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={
+          lang === 'en'
+            ? 'Sync selected commodities directly to WhatsApp'
+            : 'Sinkronkan komoditas pilihan langsung ke WhatsApp'
+        }
+        className="fixed bottom-4 right-4 z-40 h-11 px-4 inline-flex items-center gap-2 bg-[#144535] hover:bg-[#0F3528] text-white text-xs sm:text-sm font-semibold rounded-lg shadow-lg transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#144535]"
+      >
+        <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+        <span>
+          {lang === 'en'
+            ? selectedProducts.length > 0
+              ? `WhatsApp Sync (${selectedProducts.length})`
+              : 'WhatsApp Sync'
+            : selectedProducts.length > 0
+              ? `Sinkron WhatsApp (${selectedProducts.length})`
+              : 'Sinkron WhatsApp'}
+        </span>
+      </a>
     </div>
   );
 }

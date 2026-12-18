@@ -704,3 +704,67 @@ export const UI_COPY = {
     },
   },
 } as const;
+
+export function buildWhatsAppSyncUrl(
+  lang: Language,
+  selectedProducts: string[],
+  details?: {
+    buyerName?: string;
+    companyCountry?: string;
+    email?: string;
+    phone?: string;
+    notes?: string;
+  }
+): string {
+  const greeting =
+    lang === 'id'
+      ? `Halo *${COMPANY_INFO.name}*, saya ingin meminta penawaran ekspor (RFQ):`
+      : `Hello *${COMPANY_INFO.name}*, I would like to request an export quotation (RFQ):`;
+
+  const lines: string[] = [greeting, ''];
+
+  if (details?.buyerName?.trim()) {
+    lines.push(`${lang === 'id' ? 'Nama' : 'Name'}: ${details.buyerName.trim()}`);
+  }
+  if (details?.companyCountry?.trim()) {
+    lines.push(
+      `${lang === 'id' ? 'Perusahaan & Negara' : 'Company & Country'}: ${details.companyCountry.trim()}`
+    );
+  }
+  if (details?.email?.trim()) {
+    lines.push(`Email: ${details.email.trim()}`);
+  }
+  if (details?.phone?.trim()) {
+    lines.push(`${lang === 'id' ? 'Telepon/WA' : 'Phone/WA'}: ${details.phone.trim()}`);
+  }
+  if (
+    details?.buyerName?.trim() ||
+    details?.companyCountry?.trim() ||
+    details?.email?.trim() ||
+    details?.phone?.trim()
+  ) {
+    lines.push('');
+  }
+
+  lines.push(lang === 'id' ? '*Komoditas Pilihan:*' : '*Selected Commodities:*');
+  if (selectedProducts.length > 0) {
+    selectedProducts.forEach((item, index) => {
+      lines.push(`${index + 1}. ${item}`);
+    });
+  } else {
+    lines.push(
+      lang === 'id'
+        ? '- Konsultasi Katalog & Harga FOB Ekspor'
+        : '- General Export Catalog & FOB Price Inquiry'
+    );
+  }
+
+  if (details?.notes?.trim()) {
+    lines.push('');
+    lines.push(lang === 'id' ? '*Catatan Volume & Tujuan:*' : '*Volume & Destination Notes:*');
+    lines.push(details.notes.trim());
+  }
+
+  return `https://wa.me/${COMPANY_INFO.whatsappRaw}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+

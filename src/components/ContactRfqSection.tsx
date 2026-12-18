@@ -1,6 +1,11 @@
 import {Check, Copy, Mail, MessageCircle, X} from 'lucide-react';
 import {FormEvent, useState} from 'react';
-import {COMPANY_INFO, Language, UI_COPY} from '../data/parataniData';
+import {
+  buildWhatsAppSyncUrl,
+  COMPANY_INFO,
+  Language,
+  UI_COPY,
+} from '../data/parataniData';
 
 interface ContactRfqSectionProps {
   lang: Language;
@@ -90,9 +95,17 @@ export function ContactRfqSection({
     }
   };
 
+  const liveWhatsappHref = buildWhatsAppSyncUrl(lang, selectedProducts, {
+    buyerName,
+    companyCountry,
+    email,
+    phone,
+    notes,
+  });
+
   const whatsappHref = preparedSummary
     ? `https://wa.me/${COMPANY_INFO.whatsappRaw}?text=${encodeURIComponent(preparedSummary)}`
-    : `https://wa.me/${COMPANY_INFO.whatsappRaw}`;
+    : liveWhatsappHref;
 
   const mailtoHref = preparedSummary
     ? `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
@@ -335,11 +348,25 @@ export function ContactRfqSection({
               )}
 
               <div className="pt-2 flex flex-wrap items-center gap-3">
+                <a
+                  href={liveWhatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#144535] hover:bg-[#0F3528] rounded-lg transition-colors whitespace-nowrap"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>
+                    {lang === 'en'
+                      ? 'Sync Directly to WhatsApp'
+                      : 'Sinkron Langsung ke WhatsApp'}
+                  </span>
+                </a>
+
                 <button
                   type="submit"
-                  className="px-5 py-2.5 text-sm font-semibold text-white bg-[#1368A4] hover:bg-[#0E4F7D] rounded-lg transition-colors cursor-pointer"
+                  className="px-5 py-2.5 text-sm font-semibold text-white bg-[#1368A4] hover:bg-[#0E4F7D] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
                 >
-                  {lang === 'en' ? 'Prepare Export Inquiry' : 'Siapkan Penawaran Ekspor'}
+                  {lang === 'en' ? 'Prepare Email / Summary' : 'Siapkan Ringkasan Email'}
                 </button>
               </div>
             </form>
